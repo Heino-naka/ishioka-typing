@@ -396,6 +396,7 @@ body{background:linear-gradient(180deg,#5b4f8f 0%,#9b6f9a 40%,#F28C5B 74%,#FBD38
 #game.practice .tleft{min-width:0;text-align:left}
 .oyaTxt h3{margin:14px 0 4px;font-size:1.05em}
 .oyaTxt p{margin:0;line-height:1.8}
+.oyaTxt p+p{margin-top:6px}
 </style>
 </head>
 <body>
@@ -420,7 +421,7 @@ body{background:linear-gradient(180deg,#5b4f8f 0%,#9b6f9a 40%,#F28C5B 74%,#FBD38
         <span class="coins"><svg class="sj"><use href="#sjm"/></svg> ちょうちん <b id="coinT">0</b></span>
         <button class="btn sub2 small" id="sndBtn">🔊 おと ON</button>
       </div>
-      <button class="btn big" id="chooseBtn">▶ コースを選択する</button>
+      <button class="btn big" id="chooseBtn">▶ コースを えらぶ</button>
       <div class="menu">
         <button class="btn blue" data-go="gacha">🎰 ガチャ</button>
         <button class="btn blue" data-go="zukan">📖 ずかん <span id="zkT"></span></button>
@@ -431,7 +432,7 @@ body{background:linear-gradient(180deg,#5b4f8f 0%,#9b6f9a 40%,#F28C5B 74%,#FBD38
       </div>
     </div>
   </div>
-  <p class="foot">ローマ字で うってね ／ データは この端末の中だけに保存されます<br>
+  <p class="foot">ローマ字で うってね ／ 記録は この パソコンの 中だけに 残ります<br>
     つくった人：<a id="credit" href="https://heino-naka.github.io/" target="_blank" rel="noopener">へいなか</a></p>
 </section>
 
@@ -980,7 +981,7 @@ const COURSES = [
  {lv:2,name:'ふつう',ic:'🛕',icon:'dashi',desc:'まちと さとの ことば',need:{lv:1,score:1200}},
  {lv:3,name:'むずかしい',ic:'⛰️',icon:'tsukuba',desc:'ながい なまえに ちょうせん',need:{lv:2,score:2200}},
 ];
-const TITLES = [[0,"ちょうちん持ち"],[400,"お囃子の見習い"],[900,"ひょっとこ踊りの名人"],[1500,"山車を引く仲間"],[2200,"幌獅子の囃子方"],[3000,"獅子頭の舞い手"],[4000,"年番町の探検家"],[5200,"国府の探検家"],[6600,"筑波山を望む案内人"],[9000,"石岡市マスター"]];
+const TITLES = [[0,"ちょうちん持ち"],[400,"お囃子の見習い"],[900,"ひょっとこおどりの名人"],[1500,"山車を引く仲間"],[2200,"幌獅子の囃子方"],[3000,"獅子頭の舞い手"],[4000,"年番町の探検家"],[5200,"国府の探検家"],[6600,"筑波山を望む案内人"],[9000,"石岡市マスター"]];
 const SJT='<svg class="sj"><use href="#sjm"/></svg>';
 const GAME_SEC = 60, GACHA_COST = 250, DUP_BACK = 25, PLAY_BONUS = 30, FIRST_BONUS = 100;
 const LV_MUL = {1:1,2:1.2,3:1.5};
@@ -1398,9 +1399,10 @@ $('howBtn').onclick=()=>openModal(`<h2>❓ あそびかた</h2><ol class="howto"
   </ol><div class="row" style="justify-content:center"><button class="btn" onclick="closeModal()">わかった！</button></div>`);
 $('oyaBtn').onclick=()=>openModal(`<div class="oyaTxt"><h2>👪 おうちの人・先生へ</h2>
   <h3>このゲームについて</h3><p>石岡市の言葉（地名・学校・名所・おまつりなど）をローマ字で打ちながら、「ふるさとカード」を集めるタイピングゲームです。画面の中で終わらず、実際の町へ出かけたくなることをねらっています。</p>
-  <h3>遊び方の目安</h3><p>本編は60秒です。速さよりも正確さを大切にした得点になっています。まだ打つのがむずかしいこどもは、「コースを選択する」の中の「れんしゅう」から始めると、時間を気にせずに練習できます（10・20・30語から選べます）。練習では、得点・ちょうちん・カードは変わりません。</p>
+  <h3>遊び方の目安</h3><p>本編は60秒です。速さよりも正確さを大切にした得点になっています。まだ打つのがむずかしいこどもは、「コースを えらぶ」の中の「れんしゅう」から始めると、時間を気にせずに練習できます（10・20・30語から選べます）。練習では、得点・ちょうちん・カードは変わりません。</p>
   <h3>記録について</h3><p>得点・ちょうちん・カードは、いま使っているパソコン（Chromebook）のブラウザの中だけに保存され、外部には送信されません。同じパソコンを何人かで使うと記録が混ざること、ブラウザのデータを消すと記録も消えることにご注意ください。</p>
   <h3>掲載している名前について</h3><p>学校・園・施設などの名前は、公式の名称を使っています。評価や比較を目的にした表示はしていません。内容でお気づきのことがあれば、作者（へいなか）までお知らせください。</p>
+  <h3>利用について</h3><p>学校・自治体・ご家庭では、自由にお使いください。</p><p>このゲームは、紹介してもらうことが何よりの励みです。リンクを送ったり、SNSやLINEで紹介したり、スクリーンショットを投稿したりすることは、大歓迎です。</p><p>ゲームのファイルを、作り変えて配ったり、売ったりすることは、ご遠慮ください。作者名の表示は、そのままにしてください。</p>
   <div class="row" style="justify-content:center;margin-top:14px"><button class="btn" onclick="closeModal()">とじる</button></div></div>`);
 $('certBtn').onclick=()=>show('cert');
 function openModal(h){SE.page();$('modalBody').innerHTML=h;$('modal').classList.add('on')}
